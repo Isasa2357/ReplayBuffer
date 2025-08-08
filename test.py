@@ -73,7 +73,7 @@ if __name__ == '__main__':
     buffer = UniformDistributedReplayBuffer(20000, tuple([8]), 1)
 
     episodes = 500
-    workers_num = 30
+    workers_num = 50
 
     make_shared(buffer)
 
@@ -81,6 +81,7 @@ if __name__ == '__main__':
     for worker_id in range(workers_num):
         process = mp.Process(target=worker, args=(worker_id, episodes, buffer))
         processes.append(process)
+    for process in processes:
         process.start()
     
     stop_signal = mp.Value('b', False)
